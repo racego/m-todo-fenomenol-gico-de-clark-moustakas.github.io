@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Método Fenomenológico de Clark Moustakas</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Fenomenológico de Moustakas - Estructura Completa</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --math-color: #9b59b6;
+            --phase-a: #3498db;
+            --phase-b: #2ecc71;
+            --phase-c: #e67e22;
+            --phase-d: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--math-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .phases-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .phase {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .phase-header {
+            padding: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .phase-a .phase-header { background-color: var(--phase-a); }
+        .phase-b .phase-header { background-color: var(--phase-b); }
+        .phase-c .phase-header { background-color: var(--phase-c); }
+        .phase-d .phase-header { background-color: var(--phase-d); }
+        
+        .phase-icon {
+            font-size: 1.8rem;
+            margin-right: 1rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .phase-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .phase-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+        
+        .steps-container {
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .step-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-header {
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .step-number {
+            background-color: var(--math-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .step-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .step-content {
+            padding: 1rem;
+        }
+        
+        .step-description {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .drawer {
+            background-color: white;
+            border-radius: 6px;
+            margin-top: 1rem;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+        
+        .drawer-header {
+            padding: 0.8rem 1rem;
+            background-color: var(--dark-color);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .drawer-content {
+            padding: 1rem;
+            display: none;
+        }
+        
+        .drawer.active .drawer-content {
+            display: block;
+        }
+        
+        .drawer-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .drawer.active .drawer-icon {
+            transform: rotate(180deg);
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            background-color: var(--math-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background-color: #8e44ad;
+        }
+        
+        .btn-save {
+            background-color: var(--success-color);
+        }
+        
+        .btn-save:hover {
+            background-color: #27ae60;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+        
+        .example-note {
+            background-color: #fff9e6;
+            border-left: 4px solid #f1c40f;
+            padding: 0.8rem;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.85rem;
+        }
+        
+        .progress-container {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--phase-a), var(--phase-b), var(--phase-c), var(--phase-d));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .export-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .export-btn {
+            background-color: var(--accent-color);
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+        }
+        
+        .export-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        @media (max-width: 768px) {
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .phase-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .phase-icon {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Método Fenomenológico de Clark Moustakas</h1>
+            <p class="subtitle">Estructura completa para investigación sobre creencias de profesores de matemáticas</p>
+          
+          <p class="subtitle"> <strong>Grupo 2: Nadia Patiño, Edwin Hernandez, Fabiola Correa, Raúl Celeita</strong>
+
+</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>Estructura Metodológica Completa</h2>
+            <p>Esta aplicación sigue fielmente la estructura metodológica propuesta por Moustakas en <em>Phenomenological Research Methods</em> (1994), adaptada para investigar las <strong>creencias y percepciones sobre profesores de matemáticas</strong>.</p>
+            <p>La secuencia incluye las cuatro fases principales: Preparación, Recolección de datos, Organización/análisis/síntesis, y Resumen/implicaciones/resultados.</p>
+        </section>
+        
+        <div class="progress-container">
+            <h3>Progreso de la Investigación</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+                <span>Fase A: Preparación</span>
+                <span>Fase B: Recolección</span>
+                <span>Fase C: Análisis</span>
+                <span>Fase D: Resultados</span>
+            </div>
+        </div>
+        
+        <div class="phases-container">
+            <!-- FASE A: PREPARACIÓN -->
+            <div class="phase phase-a">
+                <div class="phase-header">
+                    <div class="phase-icon">A</div>
+                    <div>
+                        <div class="phase-title">FASE A: PREPARACIÓN DE LA RECOLECCIÓN DE DATOS</div>
+                        <div class="phase-subtitle">Establecimiento de fundamentos metodológicos</div>
+                    </div>
+                </div>
+                <div class="steps-container">
+                    <!-- Paso A.1 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">A.1</div>
+                            <div class="step-title">Formular la Pregunta</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Definir los términos de la pregunta de investigación fenomenológica.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Pregunta de investigación</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Ejemplo: ¿Cuáles son las creencias esenciales que tienen los estudiantes sobre las cualidades de un profesor ideal de matemáticas?"></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "¿Cuál es la experiencia vivida por estudiantes de secundaria respecto a las características que definen a un profesor de matemáticas efectivo, y cómo estas percepciones influyen en su relación con la disciplina matemática?"
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso A.2 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">A.2</div>
+                            <div class="step-title">Revisión de Literatura</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Hacer una revisión de la literatura y determinar la naturaleza original del estudio.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Revisión bibliográfica</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Registra los principales hallazgos de la revisión literaria..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "La revisión revela que existen estudios sobre eficacia docente en matemáticas, pero pocos abordan específicamente las creencias fenomenológicas de los estudiantes. Se identifican vacíos en la comprensión de cómo se construyen estas percepciones en contextos educativos específicos."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso A.3 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">A.3</div>
+                            <div class="step-title">Criterios de Selección</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Desarrollar criterios para seleccionar participantes y aspectos éticos.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Criterios de selección</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Describe los criterios para seleccionar participantes..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "Estudiantes de 9° a 11° grado con al menos 3 años de experiencia con diferentes profesores de matemáticas, representando diversidad de rendimiento académico y contextos escolares. Se buscará equilibrio de género y procedencia socioeconómica."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Aspectos éticos</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Detalla los consentimientos, confidencialidad, permisos..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "Consentimiento informado de padres y estudiantes, confidencialidad mediante uso de seudónimos, autorización para grabación de audio, acuerdo sobre lugar y horario de entrevistas, permiso institucional para publicación de resultados."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso A.4 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">A.4</div>
+                            <div class="step-title">Desarrollo de Instrumentos</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Desarrollar instrucciones y preguntas o temas guía para la entrevista.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Guía de entrevista</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Elabora las preguntas guía para la entrevista fenomenológica..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> 
+                                        "1. Describa a su profesor de matemáticas más memorable. ¿Qué características lo hacían especial?
+                                        2. ¿Qué experiencias específicas con profesores de matemáticas han influido en su percepción de la materia?
+                                        3. Describa cómo sería para usted el profesor ideal de matemáticas.
+                                        4. ¿Qué comportamientos o actitudes de un profesor de matemáticas considera más importantes?
+                                        5. ¿Cómo cree que un profesor de matemáticas puede generar confianza en sus estudiantes?"
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FASE B: RECOLECCIÓN -->
+            <div class="phase phase-b">
+                <div class="phase-header">
+                    <div class="phase-icon">B</div>
+                    <div>
+                        <div class="phase-title">FASE B: RECOLECCIÓN DE DATOS</div>
+                        <div class="phase-subtitle">Implementación del proceso de recolección fenomenológica</div>
+                    </div>
+                </div>
+                <div class="steps-container">
+                    <!-- Paso B.1 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">B.1</div>
+                            <div class="step-title">Proceso de Epojé</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Participar en el proceso de epojé para crear una atmósfera adecuada.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Reflexión sobre epojé</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Reflexiona sobre tu proceso de poner entre paréntesis preconcepciones..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "Para aplicar la epojé, debo suspender mis propias experiencias como estudiante de matemáticas y mis ideas preconcebidas sobre lo que constituye un 'buen profesor'. Me enfocaré en escuchar las descripciones de los participantes sin juzgarlas o compararlas con mis expectativas."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso B.2 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">B.2</div>
+                            <div class="step-title">Precisar la Pregunta</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Precisar y ajustar la pregunta de investigación durante el proceso.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Ajuste de la pregunta</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Registra cualquier ajuste realizado a la pregunta inicial..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "Tras las primeras entrevistas, la pregunta se ajusta de la siguiente manera: '¿Cuáles son las experiencias vividas significativas que configuran las creencias de los estudiantes sobre las cualidades pedagógicas y personales de un profesor de matemáticas ideal?'"
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso B.3 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">B.3</div>
+                            <div class="step-title">Conducción de Entrevistas</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Conducir entrevistas para obtener descripciones de la experiencia.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Estrategias de entrevista</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Describe tu enfoque para las entrevistas..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "Utilizaré entrevistas semiestructuradas con preguntas abiertas, creando un ambiente de confianza. Fomentaré que los estudiantes describan experiencias concretas con profesores de matemáticas, usando preguntas de seguimiento como '¿Puede contarme más sobre esa experiencia?' o '¿Cómo se sintió en esa situación?'"
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FASE C: ANÁLISIS -->
+            <div class="phase phase-c">
+                <div class="phase-header">
+                    <div class="phase-icon">C</div>
+                    <div>
+                        <div class="phase-title">FASE C: ORGANIZAR, ANALIZAR Y SINTETIZAR LOS DATOS</div>
+                        <div class="phase-subtitle">Procesamiento e interpretación de datos fenomenológicos</div>
+                    </div>
+                </div>
+                <div class="steps-container">
+                    <!-- Paso C.1 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">C.1</div>
+                            <div class="step-title">Reducción Fenomenológica</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Identificar unidades de significado y agruparlas en temas.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Unidades de significado</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Lista las unidades de significado identificadas..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> 
+                                        "1. Capacidad para explicar conceptos complejos de manera comprensible
+                                        2. Paciencia con estudiantes que tienen dificultades
+                                        3. Pasión y entusiasmo por las matemáticas
+                                        4. Trato respetuoso e igualitario
+                                        5. Uso de ejemplos de la vida real
+                                        6. Disponibilidad para ayudar fuera de clase
+                                        7. Creación de un ambiente de confianza
+                                        8. Reconocimiento del esfuerzo más que solo del resultado"
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso C.2 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">C.2</div>
+                            <div class="step-title">Descripciones Texturales</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Desarrollar descripciones textuales de lo experimentado.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Descripción textural</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Desarrolla la descripción textural de las experiencias..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "Los estudiantes describen experiencias donde profesores de matemáticas transformaron su relación con la materia. Relatan cómo ciertos profesores lograron que conceptos abstractos se volvieran tangibles, cómo su actitud paciente permitió superar el miedo a equivocarse, y cómo su entusiasmo resultó contagioso, generando un genuino interés por el aprendizaje matemático."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso C.3 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">C.3</div>
+                            <div class="step-title">Descripciones Estructurales</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Desarrollar descripciones estructurales del cómo se experimentó.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Descripción estructural</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Desarrolla la descripción estructural de las experiencias..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "La experiencia de valorar a un profesor de matemáticas se estructura como un proceso que comienza con la percepción de competencia técnica, seguida por el reconocimiento de cualidades humanas como la paciencia y el respeto, y culmina con la internalización de que el profesor genuinamente se preocupa por el aprendizaje del estudiante. Este proceso se ve facilitado por contextos donde hay oportunidades para interacción individualizada."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso C.4 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">C.4</div>
+                            <div class="step-title">Síntesis de Esencias</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Realizar síntesis de significados y esencias de la vivencia.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Síntesis de esencias</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Formula la síntesis de esencias del fenómeno..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "La esencia de las creencias sobre profesores de matemáticas ideales reside en la percepción del docente como un 'facilitador empático del conocimiento' que combina: 1) Dominio experto de la disciplina, 2) Habilidad pedagógica para hacerla accesible, 3) Cualidades humanas de paciencia y respeto, y 4) Compromiso genuino con el aprendizaje del estudiante. Esta combinación transforma la experiencia matemática de obligación temida a oportunidad de crecimiento."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FASE D: RESULTADOS -->
+            <div class="phase phase-d">
+                <div class="phase-header">
+                    <div class="phase-icon">D</div>
+                    <div>
+                        <div class="phase-title">FASE D: RESUMEN, IMPLICACIONES Y RESULTADOS</div>
+                        <div class="phase-subtitle">Síntesis final y proyección de la investigación</div>
+                    </div>
+                </div>
+                <div class="steps-container">
+                    <!-- Paso D.1 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">D.1</div>
+                            <div class="step-title">Resumen del Estudio</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Resumir todo el estudio y relacionar hallazgos con literatura.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Resumen integral</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Elabora el resumen completo de la investigación..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "Este estudio fenomenológico exploró las creencias de estudiantes sobre profesores de matemáticas ideales. Los hallazgos revelan que los estudiantes valoran tanto la competencia pedagógica como las cualidades humanas del docente. A diferencia de estudios previos que enfatizaban solo aspectos técnicos, esta investigación destaca la importancia de la relación empática profesor-estudiante en la construcción de experiencias matemáticas positivas."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso D.2 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">D.2</div>
+                            <div class="step-title">Proyección Futura</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Relacionar el estudio con investigaciones futuras y desarrollar bosquejos.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Líneas futuras de investigación</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Describe posibles investigaciones futuras..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "Futuras investigaciones podrían: 1) Explorar cómo estas creencias varían según el nivel educativo, 2) Estudiar la perspectiva de los profesores sobre estas expectativas estudiantiles, 3) Investigar cómo formar estas cualidades en programas de formación docente, 4) Examinar la relación entre estas creencias y el rendimiento académico en matemáticas."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso D.3 -->
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">D.3</div>
+                            <div class="step-title">Significado Personal y Social</div>
+                        </div>
+                        <div class="step-content">
+                            <p class="step-description">Relacionar el estudio con resultados personales, profesionales y su relevancia social.</p>
+                            <div class="drawer">
+                                <div class="drawer-header">
+                                    <span>Reflexión personal y profesional</span>
+                                    <span class="drawer-icon">▼</span>
+                                </div>
+                                <div class="drawer-content">
+                                    <textarea placeholder="Reflexiona sobre el significado personal y profesional del estudio..."></textarea>
+                                    <div class="example-note">
+                                        <strong>Ejemplo contextualizado:</strong> "Personalmente, este estudio me ha permitido comprender la profunda influencia que los profesores de matemáticas tienen en la construcción de identidades matemáticas. Profesionalmente, destaca la necesidad de formar docentes que integren competencia disciplinar con inteligencia emocional. Socialmente, subraya cómo mejorar la educación matemática puede impactar positivamente en la relación de la sociedad con esta disciplina fundamental."
+                                    </div>
+                                    <div class="actions">
+                                        <button class="btn btn-save">Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="export-section">
+            <h2>Exportar Investigación Completa</h2>
+            <p>Una vez completadas todas las fases del método fenomenológico de Moustakas, puedes exportar tu investigación sobre creencias de profesores de matemáticas.</p>
+            <button class="btn export-btn">Exportar Informe Completo</button>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Diseñado para aplicar la estructura metodológica completa de Clark Moustakas en investigación fenomenológica</p>
+            <p>© 2023 - Recursos para Investigación Cualitativa en Educación Matemática</p>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidad para los cajones desplegables
+        document.querySelectorAll('.drawer-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const drawer = header.parentElement;
+                drawer.classList.toggle('active');
+                
+                // Actualizar progreso
+                updateProgress();
+            });
+        });
+        
+        // Funcionalidad para los botones de guardar
+        document.querySelectorAll('.btn-save').forEach(button => {
+            button.addEventListener('click', function() {
+                const textarea = this.closest('.drawer-content').querySelector('textarea');
+                if (textarea.value.trim() !== '') {
+                    // En una aplicación real, aquí se enviarían los datos al servidor
+                    this.textContent = '✓ Guardado';
+                    this.style.backgroundColor = '#27ae60';
+                    
+                    setTimeout(() => {
+                        this.textContent = 'Guardar';
+                        this.style.backgroundColor = '';
+                    }, 2000);
+                    
+                    // Actualizar progreso
+                    updateProgress();
+                }
+            });
+        });
+        
+        // Funcionalidad para el botón de exportar
+        document.querySelector('.export-btn').addEventListener('click', function() {
+            const savedItems = document.querySelectorAll('.btn-save[style*="background-color: rgb(39, 174, 96)"]').length;
+            const totalItems = document.querySelectorAll('.btn-save').length;
+            const progress = Math.round((savedItems / totalItems) * 100);
+            
+            if (progress >= 70) {
+                alert('¡Excelente! Tu investigación está casi completa. En una aplicación real, se generaría un informe con toda la información recopilada.');
+            } else {
+                alert(`Tu investigación está completada en un ${progress}%. Te recomendamos completar más secciones antes de exportar.`);
+            }
+        });
+        
+        // Función para actualizar la barra de progreso
+        function updateProgress() {
+            const savedItems = document.querySelectorAll('.btn-save[style*="background-color: rgb(39, 174, 96)"]').length;
+            const totalItems = document.querySelectorAll('.btn-save').length;
+            const progress = (savedItems / totalItems) * 100;
+            
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+        }
+        
+        // Inicializar la barra de progreso
+        updateProgress();
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
